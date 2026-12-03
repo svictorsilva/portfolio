@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Samuel Silva, desenvolvedor full-stack. Aplicações e websites responsivos.">
+  <title>Samuel Silva — Desenvolvedor Full-Stack</title>
+
+  <!-- Fontes (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+
+  <!-- Aplica o tema salvo antes de mostrar a página (evita piscar) -->
+  <script>
+    try {
+      const t = localStorage.getItem("tema");
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <!-- Estilos do site -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Barra de progresso da rolagem e cursor personalizado -->
+  <div id="prog"></div>
+  <div id="cur" aria-hidden="true"></div>
+
+
+  <!-- ============ MENU ============ -->
+  <nav id="nav">
+    <a class="logo" href="#hero">silva.dev</a>
+    <ul>
+      <li><a href="#projetos" data-i18n="menuProjetos">Projetos</a></li>
+      <li><a href="#sobre" data-i18n="menuSobre">Sobre</a></li>
+      <li><a href="#contato" data-i18n="menuContato">Contato</a></li>
+    </ul>
+
+    <!-- Botões de idioma e de tema claro/escuro -->
+    <div class="ajustes">
+      <button id="btnIdioma" class="ajuste" type="button">EN</button>
+      <button id="btnTema" class="ajuste" type="button">
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ============ TOPO (HERO) ============ -->
+  <header id="hero">
+    <canvas id="dots" aria-hidden="true"></canvas>
+
+    <div class="band wrap hero-in">
+      <p class="hello" data-i18n="ola">Olá, eu sou</p>
+      <h1 id="nome">Samuel Silva</h1>
+      <p class="role" data-i18n="cargo"></p>
+
+      <div class="hero-cta">
+        <a class="btn solid mag" href="#projetos" data-i18n="verProjetos">Ver projetos</a>
+        <a class="btn ghost mag" href="#contato" data-i18n="falarComigo">Falar comigo</a>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============ PROJETOS ============ -->
+    <!-- Os cartões são criados automaticamente a partir do arquivo projetos.js -->
+    <section id="projetos" class="band">
+      <div class="wrap">
+        <div class="head rv">
+          <div>
+            <h2 data-i18n="projetosTitulo">Projetos</h2>
+            <p data-i18n="projetosTexto"></p>
+          </div>
+          <div id="filtros" role="group"></div>
+        </div>
+
+        <div id="grade"></div>
+      </div>
+    </section>
+
+
+    <!-- ============ FAIXA ROLANTE DE SKILLS ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div id="mq"></div>
+      <div id="mq2"></div>
+    </div>
+
+
+    <!-- ============ SOBRE ============ -->
+    <section id="sobre" class="band">
+      <div class="wrap">
+        <div class="sobre">
+          <div class="foto rv">
+            <!-- Sua foto: para trocar, substitua o arquivo img/foto.jpg -->
+            <img id="foto" src="img/foto.jpg" alt="">
+          </div>
+
+          <div class="rv">
+            <h2 data-i18n="sobreTitulo">Sobre mim</h2>
+            <p data-i18n="sobre1"></p>
+            <p data-i18n="sobre2"></p>
+            <p data-i18n="sobre3"></p>
+            <div class="skills" id="skills"></div>
+          </div>
+        </div>
+
+        <div class="passos">
+          <div class="rv">
+            <h3 data-i18n="passo1Titulo">Planejar</h3>
+            <p data-i18n="passo1Texto"></p>
+          </div>
+          <div class="rv">
+            <h3 data-i18n="passo2Titulo">Desenvolver</h3>
+            <p data-i18n="passo2Texto"></p>
+          </div>
+          <div class="rv">
+            <h3 data-i18n="passo3Titulo">Publicar</h3>
+            <p data-i18n="passo3Texto"></p>
+          </div>
+        </div>
+
+        <p class="exemplo" data-i18n="avisoExemplo"></p>
+      </div>
+    </section>
+
+
+    <!-- ============ CONTATO ============ -->
+    <section id="contato" class="band">
+      <div class="wrap rv">
+        <h2 data-i18n="contatoTitulo">Vamos criar algo juntos?</h2>
+        <p data-i18n="contatoTexto"></p>
+
+        <div class="mail" id="email">sv.silvacontato@gmail.com</div>
+
+        <div class="hero-cta">
+          <button class="btn solid mag" id="copiar" type="button" data-i18n="copiarEmail">Copiar e-mail</button>
+          <a class="btn ghost mag" href="https://www.linkedin.com/in/samuelvictorsilva/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost mag" href="https://github.com/svictorsilva" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer>
+    <span>© <span id="ano"></span> Samuel Silva</span>
+    <a href="#hero" data-i18n="voltarTopo">Voltar ao topo</a>
+  </footer>
+
+
+  <!-- Janela de detalhes do projeto e aviso de "e-mail copiado" -->
+  <dialog id="modal" aria-labelledby="m-titulo"></dialog>
+  <div id="toast" role="status"></div>
+
+
+  <!-- Scripts: primeiro os textos e os projetos, depois as animações -->
+  <script src="textos.js"></script>
+  <script src="projetos.js"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
