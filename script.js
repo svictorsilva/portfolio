@@ -132,6 +132,7 @@
     <div class="m-acoes">${p.link ? `<a class="btn solid" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(T("abrirProjeto"))}</a>` : ""}
     <button class="btn ghost" type="button" data-fecha>${esc(T("voltarProjetos"))}</button></div></div>`;
     modal.showModal();
+    cursorPorCima();
     modal
       .querySelectorAll(".fechar,[data-fecha]")
       .forEach((b) => b.addEventListener("click", () => modal.close()));
@@ -263,6 +264,18 @@
   ponto.id = "ponto";
   ponto.setAttribute("aria-hidden", "true");
   document.body.appendChild(ponto);
+  // A janela de detalhes (<dialog>) abre na "camada do topo" do navegador, que fica
+  // acima de qualquer z-index. Para o cursor não sumir atrás dela, ele também vira
+  // um popover e é reaberto depois da janela, ficando sempre por cima.
+  [cur, ponto].forEach((el) => el.setAttribute("popover", "manual"));
+  function cursorPorCima() {
+    [cur, ponto].forEach((el) => {
+      if (!el.showPopover) return;
+      if (el.matches(":popover-open")) el.hidePopover();
+      el.showPopover();
+    });
+  }
+  cursorPorCima();
   let cx = -100,
     cy = -100,
     ax = -100,

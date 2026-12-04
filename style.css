@@ -129,7 +129,7 @@ a {
   border: 2px solid var(--neon);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 70;
+  z-index: 9999;
   transition:
     width 0.25s,
     height 0.25s,
@@ -155,11 +155,28 @@ a {
   background: var(--neon);
   box-shadow: 0 0 0 1.5px rgba(11, 20, 51, 0.5);
   pointer-events: none;
-  z-index: 71;
+  z-index: 10000;
   display: none;
 }
 #cur {
   box-shadow: 0 0 0 1px rgba(11, 20, 51, 0.3);
+}
+/* Zera os estilos padrão de popover para o cursor ficar igual ao de antes */
+#cur[popover],
+#ponto[popover] {
+  right: auto;
+  bottom: auto;
+  padding: 0;
+  overflow: visible;
+}
+#cur[popover] {
+  background: transparent;
+}
+#cur[popover].big {
+  background: rgba(57, 255, 127, 0.25);
+}
+#ponto[popover] {
+  border: 0;
 }
 /* Some quando o mouse sai da janela */
 #cur.fora,
