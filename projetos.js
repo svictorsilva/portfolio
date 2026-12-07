@@ -105,7 +105,7 @@ const PROJETOS = [
     tags: ["JavaScript", "PWA", "HTML/CSS"],
     cor: "#7b2fe0",
     imagem: "img/projetos/gio/capa.webp",
-    link: "", // cole aqui o endereço do Gio no Netlify, ex. "https://nome-do-site.netlify.app"
+    link: "https://app-gio.netlify.app/",
     codigo: "https://github.com/svictorsilva/Projeto-GIO",
     video: "img/projetos/gio/demo.mp4",
     poster: "img/projetos/gio/demo-poster.webp",
