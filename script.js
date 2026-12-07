@@ -123,23 +123,98 @@
 
   /* ---------- Janela de detalhes ---------- */
   const modal = $("#modal");
+
+  /* ---------- NOVO (projeto Gio): mídias da janela de detalhes ----------
+     Estas funções só aparecem se o projeto tiver os campos extras
+     (video, galeria, destaques, codigo) descritos no projetos.js.
+     Projeto sem esses campos continua mostrando só a capa e o texto. */
+
+  // Topo da janela: o vídeo, se houver; senão a capa de sempre.
+  // "muted" + "playsinline" são obrigatórios para o vídeo tocar sozinho
+  // no celular (iPhone e Android bloqueiam autoplay com som).
+  const topoModal = (p, i) =>
+    p.video
+      ? `<div class="m-video${p.formato === "celular" ? " celular" : ""}">
+          <video src="${esc(p.video)}" ${p.poster ? `poster="${esc(p.poster)}"` : ""}
+            autoplay muted loop playsinline controls preload="metadata"
+            aria-label="${esc(T("videoRotulo"))} ${esc(p.titulo)}"></video></div>`
+      : capa(p, i);
+
+  // Lista de tópicos ("destaques"), no idioma atual
+  const listaDestaques = (p) => {
+    const d = (p[idioma] && p[idioma].destaques) || (p.pt && p.pt.destaques) || [];
+    return d.length
+      ? `<h4>${esc(T("destaquesTitulo"))}</h4><ul class="m-destaques">${d.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+      : "";
+  };
+
+  // Galeria de prints. Cada print é um botão que abre a imagem grande.
+  // loading="lazy" faz as imagens só baixarem quando aparecem na tela.
+  const listaGaleria = (p) =>
+    p.galeria && p.galeria.length
+      ? `<h4>${esc(T("galeriaTitulo"))}</h4>
+        <div class="m-galeria${p.formato === "celular" ? " celular" : ""}">${p.galeria
+          .map(
+            (src, k) =>
+              `<button type="button" data-zoom="${esc(src)}" aria-label="${esc(T("ampliarImagem"))} ${k + 1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`,
+          )
+          .join("")}</div>`
+      : "";
+
   function abre(i) {
     const p = PROJETOS[i];
-    modal.innerHTML = `<button class="fechar" type="button" aria-label="${esc(T("fechar"))}">×</button>${capa(p, i)}
+    modal.innerHTML = `<button class="fechar" type="button" aria-label="${esc(T("fechar"))}">×</button>${topoModal(p, i)}
     <div class="m-in"><p class="meta">${esc(txt(p, "cliente"))}, ${esc(p.ano)}</p><h3 id="m-titulo">${esc(p.titulo)}</h3>
     <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
     <p><strong>${esc(txt(p, "resumo"))}</strong></p><p>${esc(txt(p, "descricao"))}</p>
+    ${listaDestaques(p)}${listaGaleria(p)}
     <div class="m-acoes">${p.link ? `<a class="btn solid" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(T("abrirProjeto"))}</a>` : ""}
+    ${p.codigo ? `<a class="btn ghost" href="${esc(p.codigo)}" target="_blank" rel="noopener">${esc(T("verCodigo"))}</a>` : ""}
     <button class="btn ghost" type="button" data-fecha>${esc(T("voltarProjetos"))}</button></div></div>`;
     modal.showModal();
     cursorPorCima();
     modal
       .querySelectorAll(".fechar,[data-fecha]")
       .forEach((b) => b.addEventListener("click", () => modal.close()));
+    // NOVO (projeto Gio): clicar num print abre ele grande; clicar de novo fecha
+    modal.querySelectorAll("[data-zoom]").forEach((b) => {
+      hoverCursor(b);
+      b.addEventListener("click", () => zoom(b.dataset.zoom));
+    });
   }
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.close();
   });
+  // NOVO (projeto Gio): para o vídeo ao fechar a janela, para não ficar
+  // tocando escondido e gastando bateria/dados de quem visita.
+  modal.addEventListener("close", () => {
+    const v = modal.querySelector("video");
+    if (v) v.pause();
+  });
+
+  /* ---------- NOVO (projeto Gio): print ampliado ----------
+     Uma camada por cima da janela de detalhes. Fecha com clique ou Esc. */
+  function zoom(src) {
+    const z = document.createElement("div");
+    z.className = "zoom";
+    z.setAttribute("popover", "manual"); // fica acima da janela, como o cursor
+    z.innerHTML = `<img src="${esc(src)}" alt="">`;
+    document.body.appendChild(z);
+    const fecha = () => {
+      z.remove();
+      removeEventListener("keydown", tecla, true);
+    };
+    const tecla = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault(); // não deixa o Esc fechar a janela de detalhes junto
+        fecha();
+      }
+    };
+    z.addEventListener("click", fecha);
+    addEventListener("keydown", tecla, true);
+    if (z.showPopover) z.showPopover();
+    cursorPorCima();
+  }
 
   /* ---------- Troca de idioma ---------- */
   const btnIdioma = $("#btnIdioma");

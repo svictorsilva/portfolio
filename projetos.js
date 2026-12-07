@@ -29,13 +29,128 @@
    - tags:    tecnologias usadas; viram os filtros do site automaticamente
    - cor:     cor da capa, usada quando não houver imagem
    - imagem:  caminho da imagem na pasta img, ex. "img/meu-projeto.jpg" (opcional)
-   - link:    site do projeto ou repositório no GitHub (opcional)
+   - link:    site do projeto no ar (opcional). Vira o botão "Abrir projeto".
    - pt / en: textos em português e em inglês. Se deixar o "en" sem
               preencher, o site mostra o texto em português no lugar.
    Atenção: todo texto fica entre aspas "" e cada linha termina com vírgula.
+
+   CAMPOS EXTRAS (todos opcionais; veja o projeto Gio logo abaixo como exemplo):
+   - codigo:    link do repositório no GitHub. Vira o botão "Ver código".
+   - video:     vídeo .mp4 do projeto funcionando. Aparece no topo da janela
+                de detalhes, no lugar da capa, e toca sozinho sem som.
+   - poster:    imagem mostrada enquanto o vídeo carrega.
+   - galeria:   lista de prints, ex. ["img/.../tela1.webp", "img/.../tela2.webp"].
+                Aparece na janela de detalhes; clicar abre o print em tamanho maior.
+   - formato:   "celular" quando os prints são verticais (app mobile), para a
+                galeria e o vídeo ficarem com proporção de celular.
+                Deixe sem preencher para prints de computador (horizontais).
+   - destaques: dentro de pt e en, uma lista de tópicos curtos, ex.
+                destaques: ["Funciona offline", "Sem frameworks"],
+   ====================================================================== */
+
+/* ======================================================================
+   TUTORIAL: COMO O PROJETO GIO FOI INCLUÍDO
+   Use estes passos como receita para os próximos projetos.
+
+   1. MÍDIAS
+      - Rodei o app num celular simulado (390×844, o tamanho de um iPhone)
+        e tirei um print de cada tela: abertura, início, agenda, quadros,
+        rotina e jogo.
+      - Gravei um vídeo de ~40 s usando o app e fiz uma capa 16:9 com três
+        telas em mockup de celular sobre o azul do portfólio.
+      - Otimizei tudo para a web antes de colocar no site:
+          prints → .webp com 540 px de largura (~25 KB cada)
+          capa   → .webp 1600×900 (~50 KB)
+          vídeo  → .mp4 H.264, 540 px, sem áudio (~250 KB)
+        Com ffmpeg, o vídeo fica assim:
+          ffmpeg -i gravacao.webm -vf scale=540:-2 -c:v libx264 -crf 26
+                 -pix_fmt yuv420p -movflags +faststart -an demo.mp4
+        "+faststart" faz o vídeo começar a tocar antes de baixar inteiro.
+        Para os prints, dá para usar o site squoosh.app e exportar em WebP.
+
+   2. PASTA
+      - Criei uma pasta só para o projeto: img/projetos/gio/
+        Cada projeto novo ganha a sua (ex. img/projetos/agenda-facil/),
+        assim a pasta img não vira bagunça.
+      - Nomes de arquivo sem espaço, sem acento e em minúsculas
+        (a Vercel diferencia maiúsculas de minúsculas: Capa.webp ≠ capa.webp).
+
+   3. CADASTRO
+      - Copiei o MODELO lá de cima, colei como primeiro item da lista
+        PROJETOS (o mais novo aparece primeiro) e preenchi os campos.
+      - Usei os campos extras: video, poster, galeria, formato "celular",
+        codigo e destaques.
+
+   4. JANELA DE DETALHES (script.js e style.css)
+      - O modelo original só mostrava capa e texto. Para o Gio, a janela
+        passou a mostrar vídeo, galeria de prints, destaques e o botão
+        "Ver código". Os trechos novos estão marcados com
+        "NOVO (projeto Gio)" no script.js e no style.css.
+      - Projetos que não usam esses campos continuam iguais.
+
+   5. TESTE E PUBLICAÇÃO
+      - Abri o index.html com o Live Server, testei em português e inglês,
+        no tema claro e escuro e na largura de celular (F12 → ícone de celular).
+      - Commit e push:
+          git add .
+          git commit -m "Adiciona projeto Gio ao portfólio"
+          git push
+        A Vercel publica sozinha em devsilva.vercel.app depois do push.
    ====================================================================== */
 
 const PROJETOS = [
+  {
+    titulo: "Gio",
+    ano: 2026,
+    tags: ["JavaScript", "PWA", "HTML/CSS"],
+    cor: "#7b2fe0",
+    imagem: "img/projetos/gio/capa.webp",
+    link: "", // cole aqui o endereço do Gio no Netlify, ex. "https://nome-do-site.netlify.app"
+    codigo: "https://github.com/svictorsilva/Projeto-GIO",
+    video: "img/projetos/gio/demo.mp4",
+    poster: "img/projetos/gio/demo-poster.webp",
+    formato: "celular",
+    galeria: [
+      "img/projetos/gio/abertura.webp",
+      "img/projetos/gio/inicio.webp",
+      "img/projetos/gio/agenda.webp",
+      "img/projetos/gio/quadros.webp",
+      "img/projetos/gio/rotina.webp",
+      "img/projetos/gio/jogo.webp",
+    ],
+    pt: {
+      cliente: "Organizador pessoal (PWA)",
+      resumo:
+        "App instalável com agenda, quadro de tarefas, rotina e jogo da memória, feito com JavaScript puro.",
+      descricao:
+        "Desenvolvi o Gio para a minha namorada, Giovana, que queria um único app para cuidar da agenda, dos estudos e da rotina, com um momento de pausa no meio do dia. É um PWA: pode ser instalado na tela inicial do celular e funciona como app nativo, com ícone, tela cheia e uma abertura animada com uma capivara em SVG. Construí tudo sem frameworks, só com HTML, CSS e JavaScript, para dominar os fundamentos: cada tela é redesenhada a partir dos dados, os eventos são tratados por delegação e tudo fica salvo no próprio aparelho.",
+      destaques: [
+        "Agenda com calendário mensal gerado dinamicamente",
+        "Quadro Kanban: A fazer, Fazendo e Feito",
+        "Rotina com checklist e filtros por categoria",
+        "Jogo da memória com embaralhamento Fisher-Yates",
+        "PWA instalável, com Service Worker e cache offline",
+        "Dados salvos no aparelho com localStorage",
+        "Texto digitado escapado contra XSS",
+      ],
+    },
+    en: {
+      cliente: "Personal organizer (PWA)",
+      resumo:
+        "An installable app with a calendar, task board, routine and memory game, built with vanilla JavaScript.",
+      descricao:
+        "I built Gio for my girlfriend, Giovana, who wanted a single app to manage her schedule, studies and routine, plus a little break during the day. It's a PWA: it can be installed on a phone's home screen and behaves like a native app, with its own icon, full-screen mode and an animated splash screen featuring an SVG capybara. I built it with no frameworks, only HTML, CSS and JavaScript, to master the fundamentals: each screen is re-rendered from data, events are handled through delegation and everything is saved on the device.",
+      destaques: [
+        "Calendar with a dynamically generated monthly view",
+        "Kanban board: To do, Doing and Done",
+        "Routine checklist with category filters",
+        "Memory game shuffled with Fisher-Yates",
+        "Installable PWA with a Service Worker and offline cache",
+        "Data saved on the device with localStorage",
+        "User input escaped against XSS",
+      ],
+    },
+  },
   {
     titulo: "Agenda Fácil",
     ano: 2026,

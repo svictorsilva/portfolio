@@ -608,6 +608,131 @@ dialog .capa {
   color: var(--blue);
 }
 
+/* ---------- NOVO (projeto Gio): vídeo, destaques e galeria na janela ----------
+   Só aparecem quando o projeto tem os campos video, destaques ou galeria
+   no projetos.js. O modificador .celular deixa tudo na proporção de celular. */
+.m-video {
+  background: radial-gradient(circle at 50% 40%, #1d2a6b, #0b1220 70%);
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+}
+.m-video video {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 14px;
+  background: #000;
+}
+/* Vídeo vertical: largura de celular, com "moldura" escura e cantos redondos */
+.m-video.celular video {
+  width: auto;
+  height: min(60vh, 560px);
+  aspect-ratio: 390/844;
+  border-radius: 30px;
+  border: 8px solid #12121a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.m-in h4 {
+  font: 700 18px Sora;
+  margin: 26px 0 12px;
+}
+/* Destaques: lista com marcador verde neon no lugar da bolinha padrão */
+.m-destaques {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 22px;
+}
+.m-destaques li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.45;
+}
+.m-destaques li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #39ff7f;
+  box-shadow: 0 0 10px rgba(57, 255, 127, 0.7);
+}
+/* Galeria: grade de prints que se ajusta à largura da janela */
+.m-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.m-galeria.celular {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+}
+.m-galeria button {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+  aspect-ratio: 16/10;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
+}
+.m-galeria.celular button {
+  aspect-ratio: 390/844;
+  border-radius: 16px;
+}
+/* No celular, 3 prints por linha para a galeria não ficar enorme */
+@media (max-width: 600px) {
+  .m-galeria.celular {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .m-galeria.celular button {
+    border-radius: 10px;
+  }
+}
+.m-galeria button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(8, 10, 40, 0.25);
+}
+.m-galeria img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+/* Print ampliado, por cima da janela de detalhes */
+.zoom {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 10, 40, 0.85);
+  backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  animation: abre 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.zoom img {
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
 /* ---------- Sobre ---------- */
 .sobre {
   display: grid;

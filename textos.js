@@ -35,6 +35,13 @@ const TEXTOS = {
     voltarProjetos: "Voltar aos projetos",
     fechar: "Fechar",
 
+    // NOVO (projeto Gio): textos da janela de detalhes com vídeo e galeria
+    verCodigo: "Ver código",
+    destaquesTitulo: "Destaques",
+    galeriaTitulo: "Telas",
+    ampliarImagem: "Ampliar tela",
+    videoRotulo: "Vídeo do projeto",
+
     // Sobre
     sobreTitulo: "Sobre mim",
     sobre1:
@@ -89,6 +96,13 @@ const TEXTOS = {
     abrirProjeto: "Open project",
     voltarProjetos: "Back to projects",
     fechar: "Close",
+
+    // NEW (Gio project): texts for the details window with video and gallery
+    verCodigo: "View code",
+    destaquesTitulo: "Highlights",
+    galeriaTitulo: "Screens",
+    ampliarImagem: "Enlarge screen",
+    videoRotulo: "Project video",
 
     // About
     sobreTitulo: "About me",
