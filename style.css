@@ -726,6 +726,14 @@ dialog .capa {
   cursor: zoom-out;
   animation: abre 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+.zoom .fechar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #39ff7f;
+  color: #0b1220;
+  box-shadow: 0 0 22px rgba(57, 255, 127, 0.55);
+}
 .zoom img {
   max-width: 100%;
   max-height: 92vh;

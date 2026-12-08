@@ -198,10 +198,13 @@
     const z = document.createElement("div");
     z.className = "zoom";
     z.setAttribute("popover", "manual"); // fica acima da janela, como o cursor
-    z.innerHTML = `<img src="${esc(src)}" alt="">`;
-    document.body.appendChild(z);
+    z.innerHTML = `<button class="fechar" type="button" aria-label="${esc(T("fechar"))}">×</button><img src="${esc(src)}" alt="">`;
+    modal.appendChild(z);
+    const btnX = z.querySelector(".fechar");
+    hoverCursor(btnX);
     const fecha = () => {
       z.remove();
+      cur.classList.remove("big");
       removeEventListener("keydown", tecla, true);
     };
     const tecla = (e) => {
@@ -211,8 +214,10 @@
       }
     };
     z.addEventListener("click", fecha);
+    modal.addEventListener("close", fecha, { once: true });
     addEventListener("keydown", tecla, true);
     if (z.showPopover) z.showPopover();
+    btnX.focus({ preventScroll: true });
     cursorPorCima();
   }
 
