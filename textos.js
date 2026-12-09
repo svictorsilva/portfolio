@@ -57,7 +57,6 @@ const TEXTOS = {
     passo2Texto: "Front-end e back-end com código organizado, testado e fácil de manter.",
     passo3Titulo: "Publicar",
     passo3Texto: "Deploy, ajustes finais e acompanhamento depois que o projeto vai pro ar.",
-    avisoExemplo: "Os projetos acima ainda são de exemplo: troque pelos seus no projetos.js.",
 
     // Contato e rodapé
     contatoTitulo: "Vamos criar algo juntos?",
@@ -119,7 +118,6 @@ const TEXTOS = {
     passo2Texto: "Front-end and back-end with clean, tested code that is easy to maintain.",
     passo3Titulo: "Ship",
     passo3Texto: "Deployment, final tweaks and follow-up once the project is live.",
-    avisoExemplo: "The projects above are still placeholders.",
 
     // Contact and footer
     contatoTitulo: "Want to build something together?",
