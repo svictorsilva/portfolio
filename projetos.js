@@ -199,6 +199,11 @@ const PROJETOS = [
       ],
     },
   },
+];
+
+/* Projetos que ainda vão ser publicados. Ficam fora do site até irem para
+   o ar: quando um ficar pronto, mova ele para a lista PROJETOS acima. */
+const EM_BREVE = [
   {
     titulo: "Painel de Estoque",
     ano: 2025,
